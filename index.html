@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,11 +16,15 @@
       --card-light: #fff;
       --text-dark: #f4f4f5;
       --text-light: #18181b;
-      --shadow: 0 4px 24px rgba(0,0,0,0.12);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
       --glass: rgba(36, 41, 46, 0.7);
-      --border: rgba(59,130,246,0.15);
+      --border: rgba(59, 130, 246, 0.15);
     }
-    html { color-scheme: dark light; }
+
+    html {
+      color-scheme: dark light;
+    }
+
     body {
       margin: 0;
       font-family: 'Inter', system-ui, sans-serif;
@@ -30,6 +35,7 @@
       overflow-x: hidden;
       position: relative;
     }
+
     /* Ambient background pulses */
     .bg-effects {
       position: fixed;
@@ -38,6 +44,7 @@
       pointer-events: none;
       overflow: hidden;
     }
+
     .bg-pulse {
       position: absolute;
       border-radius: 50%;
@@ -45,43 +52,62 @@
       opacity: 0.45;
       animation: pulse-drift 12s ease-in-out infinite;
     }
+
     .bg-pulse-1 {
       width: 55vw;
       height: 55vw;
       top: -15%;
       left: -10%;
-      background: radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%);
       animation-duration: 14s;
     }
+
     .bg-pulse-2 {
       width: 45vw;
       height: 45vw;
       bottom: -10%;
       right: -8%;
-      background: radial-gradient(circle, rgba(34,211,238,0.28) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, transparent 70%);
       animation-duration: 18s;
       animation-delay: -4s;
     }
+
     .bg-pulse-3 {
       width: 35vw;
       height: 35vw;
       top: 40%;
       left: 45%;
-      background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, transparent 70%);
       animation-duration: 16s;
       animation-delay: -8s;
     }
+
     @keyframes pulse-drift {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-      33% { transform: translate(4%, -3%) scale(1.08); opacity: 0.55; }
-      66% { transform: translate(-3%, 4%) scale(0.95); opacity: 0.35; }
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.4;
+      }
+
+      33% {
+        transform: translate(4%, -3%) scale(1.08);
+        opacity: 0.55;
+      }
+
+      66% {
+        transform: translate(-3%, 4%) scale(0.95);
+        opacity: 0.35;
+      }
     }
+
     #particle-canvas {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
     }
+
     .cursor-glow {
       position: fixed;
       left: 0;
@@ -89,7 +115,7 @@
       width: 100px;
       height: 100px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(34,211,238,0.12) 0%, rgba(59,130,246,0.04) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(59, 130, 246, 0.04) 45%, transparent 72%);
       pointer-events: none;
       z-index: 2;
       opacity: 0;
@@ -97,35 +123,75 @@
       mix-blend-mode: screen;
       will-change: transform;
     }
-    body.cursor-active .cursor-glow { opacity: 1; }
+
+    body.cursor-active .cursor-glow {
+      opacity: 1;
+    }
+
     .page-shell {
       position: relative;
       z-index: 3;
     }
+
     /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(32px);
-      transition: opacity 0.75s cubic-bezier(.2,.8,.2,1), transform 0.75s cubic-bezier(.2,.8,.2,1);
+      transition: opacity 0.75s ease-in-out, transform 0.75s ease-in-out;
     }
+
     .reveal.revealed {
       opacity: 1;
       transform: translateY(0);
     }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-    @media (prefers-reduced-motion: reduce) {
-      .bg-pulse { animation: none; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .cursor-glow { display: none; }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
     }
-    html, body {
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-pulse {
+        animation: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .cursor-glow {
+        display: none;
+      }
+    }
+
+    html,
+    body {
       scroll-behavior: smooth;
     }
-    .light-mode { background: var(--bg-light); color: var(--text-light); }
-    a { color: inherit; text-decoration: none; }
+
+    .light-mode {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     /* Hero Section */
     .hero {
       display: flex;
@@ -137,6 +203,7 @@
       margin: 0 auto;
       padding: 3rem 1rem 2rem 1rem;
     }
+
     .hero-badge {
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       color: #fff;
@@ -145,9 +212,10 @@
       border-radius: 1.5rem;
       margin-bottom: 1.5rem;
       font-weight: 600;
-      box-shadow: 0 2px 12px rgba(59,130,246,0.10);
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.10);
       display: inline-block;
     }
+
     .hero-title {
       font-size: 3rem;
       font-weight: 900;
@@ -156,6 +224,7 @@
       color: #fff;
       min-height: 3.5rem;
     }
+
     .hero-roles {
       font-size: 1.35rem;
       font-weight: 600;
@@ -167,10 +236,12 @@
       align-items: center;
       gap: 0.2rem;
     }
+
     .hero-roles-static {
       margin-right: 0.18em;
       display: inline-block;
     }
+
     .type-cursor {
       display: inline-block;
       color: var(--accent);
@@ -179,21 +250,33 @@
       animation: blink 1s steps(1) infinite;
       margin-left: 2px;
     }
+
     @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
+
+      0%,
+      50% {
+        opacity: 1;
+      }
+
+      51%,
+      100% {
+        opacity: 0;
+      }
     }
+
     .hero-desc {
       font-size: 1.2rem;
       opacity: 0.85;
       margin-bottom: 2.2rem;
       max-width: 600px;
     }
+
     .hero-btns {
       display: flex;
       gap: 1rem;
       margin-bottom: 2.2rem;
     }
+
     .btn {
       background: var(--glass);
       color: #fff;
@@ -203,24 +286,27 @@
       font-size: 1.1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.25s cubic-bezier(.4,2,.3,1), border 0.2s, transform 0.18s cubic-bezier(.4,2,.3,1), box-shadow 0.18s cubic-bezier(.4,2,.3,1);
-      box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+      transition: background 0.25s cubic-bezier(.4, 2, .3, 1), border 0.2s, transform 0.18s cubic-bezier(.4, 2, .3, 1), box-shadow 0.18s cubic-bezier(.4, 2, .3, 1);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
       position: relative;
       overflow: hidden;
     }
+
     .btn:hover {
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       border-color: var(--accent);
       color: #fff;
       transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 6px 24px rgba(59,130,246,0.18);
+      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.18);
     }
+
     .hero-socials {
       display: flex;
       gap: 1.2rem;
       margin-top: 0.5rem;
       align-items: center;
     }
+
     .hero-socials a {
       color: #fff;
       opacity: 0.8;
@@ -232,6 +318,7 @@
       height: 1.5rem;
       flex-shrink: 0;
     }
+
     .hero-socials a i {
       font-size: 1.5rem;
       line-height: 1;
@@ -241,16 +328,23 @@
       align-items: center;
       justify-content: center;
     }
+
     .hero-socials a.social-wellfound {
       width: 1.875rem;
       height: 1.875rem;
     }
+
     .hero-socials a.social-wellfound .social-icon {
       width: 1.875rem;
       height: 1.875rem;
       display: block;
     }
-    .hero-socials a:hover { color: var(--accent); opacity: 1; }
+
+    .hero-socials a:hover {
+      color: var(--accent);
+      opacity: 1;
+    }
+
     .toggle-btn {
       position: fixed;
       top: 1.5rem;
@@ -262,37 +356,43 @@
       color: var(--accent);
       z-index: 100;
     }
+
     /* Section: Complex Things Made Simple */
     .section {
       max-width: 900px;
       margin: 0 auto;
       padding: 2.5rem 1rem 2rem 1rem;
     }
+
     .section-title {
       font-size: 2.2rem;
       font-weight: 900;
       margin-bottom: 0.5rem;
       color: #fff;
       letter-spacing: -1px;
-      text-shadow: 0 2px 12px rgba(59,130,246,0.10);
+      text-shadow: 0 2px 12px rgba(59, 130, 246, 0.10);
     }
+
     .section-title-accent {
       color: var(--accent);
       font-size: 2.2rem;
       font-weight: 900;
       margin-left: 0.5rem;
     }
+
     .section-desc {
       font-size: 1.1rem;
       opacity: 0.8;
       margin-bottom: 2.2rem;
     }
+
     .features {
       display: flex;
       gap: 2rem;
       flex-wrap: wrap;
       justify-content: center;
     }
+
     .feature-card {
       background: var(--glass);
       border-radius: 1.2rem;
@@ -308,16 +408,19 @@
       position: relative;
       overflow: hidden;
     }
+
     .feature-card .feature-title {
       font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
       color: #fff;
     }
+
     .feature-card .feature-desc {
       font-size: 1rem;
       opacity: 0.85;
     }
+
     .feature-card .feature-bg {
       position: absolute;
       right: -30px;
@@ -328,12 +431,14 @@
       background: url('https://dummyimage.com/90x90/3b82f6/ffffff&text=BG') no-repeat center/cover;
       z-index: 0;
     }
+
     /* Section: Featured Projects */
     .projects-section {
       max-width: 1100px;
       margin: 0 auto;
       padding: 2.5rem 1rem 2rem 1rem;
     }
+
     .projects-title {
       font-size: 2.1rem;
       font-weight: 900;
@@ -342,27 +447,33 @@
       letter-spacing: -1px;
       text-align: center;
     }
-    .projects-title .accent { color: var(--accent); }
+
+    .projects-title .accent {
+      color: var(--accent);
+    }
+
     .projects-section .section-desc {
       text-align: center;
       margin-left: auto;
       margin-right: auto;
     }
+
     .projects-list {
       display: flex;
       flex-wrap: wrap;
       gap: 2rem;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
+      width: 100%;
     }
+
     .project-card {
       background: var(--glass);
       border-radius: 1rem;
-      box-shadow: 0 2px 12px rgba(59,130,246,0.08);
-      padding: 1rem 1.1rem 1.1rem 1.1rem;
-      min-width: 220px;
-      max-width: 290px;
-      flex: 1 1 220px;
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.08);
+      padding: 1.2rem;
+      flex: 0 1 280px;
+      width: 100%;
       color: #fff;
       border: 1px solid var(--border);
       display: flex;
@@ -370,54 +481,64 @@
       align-items: flex-start;
       position: relative;
       overflow: hidden;
-      margin-bottom: 0.5rem;
-      transition: box-shadow 0.25s, transform 0.25s cubic-bezier(.2,.8,.2,1), border-color 0.25s;
+      transition: box-shadow 0.25s, transform 0.25s cubic-bezier(.2, .8, .2, 1), border-color 0.25s;
       backdrop-filter: blur(12px);
     }
+
     .project-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(59,130,246,0.08), transparent 55%);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent 55%);
       opacity: 0;
       transition: opacity 0.25s;
       pointer-events: none;
     }
-    .project-card:hover::before { opacity: 1; }
-    .project-card:hover {
-      box-shadow: 0 12px 40px rgba(59,130,246,0.18);
-      transform: translateY(-6px) scale(1.02);
-      border-color: rgba(59,130,246,0.35);
+
+    .project-card:hover::before {
+      opacity: 1;
     }
+
+    .project-card:hover {
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.18);
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
     .project-img {
       width: 100%;
-      height: 70px;
+      height: 150px;
       object-fit: cover;
       border-radius: 0.5rem;
       margin-bottom: 0.7rem;
       background: #232f47;
     }
+
     .project-title {
       font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 0.3rem;
       color: var(--accent);
     }
+
     .project-desc {
       font-size: 1rem;
       opacity: 0.85;
       margin-bottom: 1rem;
     }
+
     .project-tools {
       font-size: 0.95rem;
       opacity: 0.7;
       margin-bottom: 1rem;
     }
+
     .project-links {
       display: flex;
       gap: 1rem;
       margin-top: auto;
     }
+
     .project-link-btn {
       background: none;
       border: 1.5px solid var(--accent);
@@ -427,17 +548,19 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.25s cubic-bezier(.4,2,.3,1), color 0.2s, transform 0.18s cubic-bezier(.4,2,.3,1), box-shadow 0.18s cubic-bezier(.4,2,.3,1);
+      transition: background 0.25s cubic-bezier(.4, 2, .3, 1), color 0.2s, transform 0.18s cubic-bezier(.4, 2, .3, 1), box-shadow 0.18s cubic-bezier(.4, 2, .3, 1);
       text-decoration: none;
       position: relative;
       overflow: hidden;
     }
+
     .project-link-btn:hover {
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       color: #fff;
       transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 6px 24px rgba(59,130,246,0.18);
+      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.18);
     }
+
     /* Footer */
     footer {
       background: #151518;
@@ -446,6 +569,7 @@
       margin-top: 3rem;
       border-top: 1.5px solid var(--border);
     }
+
     .footer-content {
       max-width: 1100px;
       margin: 0 auto;
@@ -455,26 +579,31 @@
       justify-content: space-between;
       align-items: flex-start;
     }
+
     .footer-brand {
       flex: 1 1 220px;
     }
+
     .footer-brand .footer-title {
       font-size: 1.3rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.5rem;
     }
+
     .footer-brand .footer-desc {
       font-size: 1rem;
       opacity: 0.8;
       margin-bottom: 1rem;
     }
+
     .footer-socials {
       display: flex;
       gap: 1.2rem;
       margin-bottom: 1rem;
       align-items: center;
     }
+
     .footer-socials a {
       color: #fff;
       opacity: 0.8;
@@ -486,6 +615,7 @@
       height: 1.3rem;
       flex-shrink: 0;
     }
+
     .footer-socials a i {
       font-size: 1.3rem;
       line-height: 1;
@@ -495,16 +625,23 @@
       align-items: center;
       justify-content: center;
     }
+
     .footer-socials a.social-wellfound {
       width: 1.675rem;
       height: 1.675rem;
     }
+
     .footer-socials a.social-wellfound .social-icon {
       width: 1.675rem;
       height: 1.675rem;
       display: block;
     }
-    .footer-socials a:hover { color: var(--accent); opacity: 1; }
+
+    .footer-socials a:hover {
+      color: var(--accent);
+      opacity: 1;
+    }
+
     .footer-links {
       flex: 2 1 320px;
       display: flex;
@@ -513,41 +650,74 @@
       font-size: 1rem;
       margin-bottom: 1rem;
     }
+
     .footer-links-col {
       min-width: 120px;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
+
     .footer-links-col .footer-links-title {
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.3rem;
       font-size: 1.05rem;
     }
+
     .footer-links-col a {
       color: #b3b3b3;
       text-decoration: none;
       opacity: 0.85;
       transition: color 0.2s, opacity 0.2s;
     }
-    .footer-links-col a:hover { color: var(--accent); opacity: 1; }
+
+    .footer-links-col a:hover {
+      color: var(--accent);
+      opacity: 1;
+    }
+
     .footer-copyright {
       text-align: center;
       font-size: 0.98rem;
       opacity: 0.7;
       margin-top: 1.5rem;
     }
+
     @media (max-width: 900px) {
-      .footer-content { flex-direction: column; gap: 1.5rem; }
-      .footer-links { gap: 1.5rem; }
+      .footer-content {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .footer-links {
+        gap: 1.5rem;
+      }
     }
+
     @media (max-width: 600px) {
-      .hero-title { font-size: 2.1rem; }
-      .section-title, .section-title-accent, .projects-title { font-size: 1.3rem; }
-      .container, .section, .projects-section { padding: 1rem 0.5rem 2rem 0.5rem; }
-      .feature-card, .project-card { padding: 1.2rem 1rem 1rem 1rem; }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      .section-title,
+      .section-title-accent,
+      .projects-title {
+        font-size: 1.3rem;
+      }
+
+      .container,
+      .section,
+      .projects-section {
+        padding: 1rem 0.5rem 2rem 0.5rem;
+      }
+
+      .feature-card,
+      .project-card {
+        padding: 1.2rem 1rem 1rem 1rem;
+      }
     }
+
     /* Navbar Styles */
     .main-navbar {
       position: fixed;
@@ -556,7 +726,7 @@
       transform: translateX(-50%);
       z-index: 1000;
       background: rgba(24, 24, 27, 0.22);
-      box-shadow: 0 6px 32px 0 rgba(0,0,0,0.16);
+      box-shadow: 0 6px 32px 0 rgba(0, 0, 0, 0.16);
       backdrop-filter: blur(28px) saturate(1.8);
       border: 1.5px solid var(--border);
       transition: background 0.2s, box-shadow 0.2s;
@@ -569,6 +739,7 @@
       display: flex;
       justify-content: center;
     }
+
     .navbar-container {
       width: 100%;
       display: flex;
@@ -576,6 +747,7 @@
       justify-content: center;
       padding: 0.2rem 0;
     }
+
     .navbar-links {
       list-style: none;
       display: flex;
@@ -585,9 +757,11 @@
       padding: 0;
       justify-content: center;
     }
+
     .navbar-links li {
       position: relative;
     }
+
     .navbar-links a {
       color: #e5e7eb;
       font-size: 1.08rem;
@@ -598,22 +772,33 @@
       text-decoration: none;
       display: inline-block;
     }
-    .navbar-links a.active, .navbar-links a:hover {
-      background: rgba(59,130,246,0.13);
+
+    .navbar-links a.active,
+    .navbar-links a:hover {
+      background: rgba(59, 130, 246, 0.13);
       color: var(--accent);
       border-radius: 999px;
       transition: background 0.18s, color 0.18s, border-radius 0.18s;
     }
+
     /* Navbar active link fix */
     .navbar-links a.active {
-      background: rgba(59,130,246,0.13);
+      background: rgba(59, 130, 246, 0.13);
       color: var(--accent);
       border-radius: 999px;
       transition: background 0.18s, color 0.18s, border-radius 0.18s;
     }
+
     @media (max-width: 900px) {
-      .main-navbar, .navbar-container { max-width: 98vw; padding-left: 0.5rem; padding-right: 0.5rem; }
+
+      .main-navbar,
+      .navbar-container {
+        max-width: 98vw;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
     }
+
     @media (max-width: 600px) {
       .main-navbar {
         font-size: 0.97rem;
@@ -624,21 +809,28 @@
         margin-right: 1vw;
         padding: 0.12rem 0;
       }
+
       .navbar-links {
         gap: 0.3rem;
         width: 100%;
         justify-content: space-between;
       }
+
       .navbar-links a {
         padding: 0.3rem 0.5rem;
         font-size: 1rem;
       }
+
       .navbar-container {
         padding: 0.4rem 0.2rem;
       }
     }
+
     /* Add top padding to body for navbar */
-    body { padding-top: 90px; }
+    body {
+      padding-top: 90px;
+    }
+
     /* About Me Section */
     .about-section {
       max-width: 950px;
@@ -647,10 +839,12 @@
       color: #fff;
       background: none;
     }
+
     .about-header {
       text-align: center;
       margin-bottom: 2.5rem;
     }
+
     .about-title {
       font-size: 2.5rem;
       font-weight: 900;
@@ -658,14 +852,17 @@
       color: #fff;
       margin-bottom: 0.2rem;
     }
+
     .about-title-accent {
       color: var(--accent);
     }
+
     .about-subtitle {
       font-size: 1.1rem;
       opacity: 0.7;
       margin-bottom: 0.5rem;
     }
+
     .about-content {
       display: flex;
       gap: 2.5rem;
@@ -673,6 +870,7 @@
       justify-content: center;
       flex-wrap: wrap;
     }
+
     .about-photo {
       flex: 0 0 240px;
       display: flex;
@@ -680,25 +878,28 @@
       justify-content: center;
       margin-bottom: 2rem;
     }
+
     .polaroid {
       background: #18181b;
       border-radius: 1.2rem;
-      box-shadow: 0 8px 32px rgba(59,130,246,0.10);
+      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.10);
       padding: 1.2rem 1.2rem 2.2rem 1.2rem;
       position: relative;
       width: 210px;
       text-align: center;
-      border: 2px solid rgba(59,130,246,0.10);
+      border: 2px solid rgba(59, 130, 246, 0.10);
       margin: 0 auto;
     }
+
     .polaroid-img {
       width: 180px;
       height: 180px;
       object-fit: cover;
       border-radius: 0.7rem;
       margin-bottom: 1.1rem;
-      box-shadow: 0 2px 12px rgba(59,130,246,0.10);
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.10);
     }
+
     .polaroid-signature {
       font-family: 'Pacifico', cursive, sans-serif;
       font-size: 1.1rem;
@@ -709,64 +910,245 @@
       opacity: 0.85;
       letter-spacing: 1px;
     }
+
     .about-bio {
       flex: 1 1 320px;
       min-width: 260px;
       max-width: 520px;
       margin: 0 auto;
     }
+
     .about-name {
       font-size: 2rem;
       font-weight: 800;
       margin-bottom: 0.2rem;
       color: #fff;
     }
+
     .about-role {
       font-size: 1.1rem;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 1.2rem;
     }
+
     .about-desc {
       font-size: 1.08rem;
       opacity: 0.92;
       margin-bottom: 1.5rem;
       line-height: 1.7;
     }
-    .about-stack {
-      display: flex;
-      gap: 1.2rem;
-      font-size: 2.1rem;
+
+    /* My Stack Section */
+    .stack-section {
+      max-width: 1100px;
+      margin: 4rem auto 0 auto;
+      padding: 2.5rem 1rem 2rem 1rem;
+    }
+
+    .stack-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .stack-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -1px;
       color: #fff;
-      opacity: 0.92;
-      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
     }
-    .about-stack i {
-      transition: color 0.18s, transform 0.18s;
-      cursor: pointer;
-    }
-    .about-stack i:hover {
+
+    .stack-title-accent {
       color: var(--accent);
-      transform: scale(1.18) rotate(-8deg);
     }
-    .about-stack-svg {
-      display: inline-block;
-      vertical-align: middle;
-      margin: 0 0.5rem;
-      transition: transform 0.18s;
+
+    .stack-subtitle {
+      font-size: 1.05rem;
+      opacity: 0.72;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
-    .about-stack-svg img {
-      transition: filter 0.18s, transform 0.18s;
-      filter: drop-shadow(0 1px 2px rgba(59,130,246,0.10));
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
     }
-    .about-stack-svg:hover img {
-      filter: brightness(1.2) drop-shadow(0 2px 8px #42a5f5);
-      transform: scale(1.18) rotate(-8deg);
+
+    .stack-category {
+      background: rgba(24, 24, 27, 0.55);
+      border: 1px solid rgba(59, 130, 246, 0.14);
+      border-radius: 1rem;
+      padding: 1.25rem 1.2rem 1.35rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      transition: border-color 0.45s ease-in-out, box-shadow 0.45s ease-in-out, transform 0.45s ease-in-out;
     }
+
+    .stack-category:hover {
+      border-color: rgba(59, 130, 246, 0.28);
+      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+    }
+
+    .stack-category-label {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .stack-category-label::before {
+      content: '';
+      width: 3px;
+      height: 0.95rem;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    .stack-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .stack-category--mobile .stack-items {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stack-item {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.65rem;
+      padding: 0.9rem 0.45rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 5.5rem;
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      transition:
+        opacity 0.55s ease-in-out,
+        transform 0.55s ease-in-out,
+        border-color 0.45s ease-in-out,
+        box-shadow 0.45s ease-in-out,
+        background 0.45s ease-in-out;
+    }
+
+    .stack-category.revealed .stack-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stack-category.revealed .stack-item:nth-child(1) {
+      transition-delay: 0.05s;
+    }
+
+    .stack-category.revealed .stack-item:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .stack-category.revealed .stack-item:nth-child(3) {
+      transition-delay: 0.15s;
+    }
+
+    .stack-category.revealed .stack-item:nth-child(4) {
+      transition-delay: 0.2s;
+    }
+
+    .stack-category.revealed .stack-item:nth-child(5) {
+      transition-delay: 0.25s;
+    }
+
+    .stack-category.revealed .stack-item:nth-child(6) {
+      transition-delay: 0.3s;
+    }
+
+    .stack-item:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.14);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .stack-category.revealed .stack-item:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .stack-item img {
+      height: 1.85rem;
+      width: 1.85rem;
+      object-fit: contain;
+      transition: transform 0.45s ease-in-out;
+    }
+
+    .stack-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .stack-item span {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      text-align: center;
+      line-height: 1.3;
+      transition: color 0.45s ease-in-out;
+    }
+
+    .stack-item:hover span {
+      color: #e4e4e7;
+    }
+
     @media (max-width: 900px) {
-      .about-content { flex-direction: column; align-items: center; gap: 1.5rem; }
-      .about-photo { margin-bottom: 1.2rem; }
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-title {
+        font-size: 2rem;
+      }
     }
+
+    @media (max-width: 480px) {
+      .stack-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stack-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .stack-item:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .about-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .about-photo {
+        margin-bottom: 1.2rem;
+      }
+    }
+
     /* Hero badge pill smooth resize */
     .hero-badge {
       display: inline-flex;
@@ -779,12 +1161,13 @@
       color: #000000;
       font-size: 0.98rem;
       font-weight: 600;
-      box-shadow: 0 2px 12px rgba(59,130,246,0.10);
-      transition: width 0.4s cubic-bezier(.4,2,.3,1), background 0.2s;
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.10);
+      transition: width 0.4s cubic-bezier(.4, 2, .3, 1), background 0.2s;
       width: auto;
       max-width: 100vw;
       position: relative;
     }
+
     #badge-rotator {
       transition: opacity 0.5s;
       display: inline-block;
@@ -793,6 +1176,7 @@
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
+
 <body>
   <div class="bg-effects" aria-hidden="true">
     <div class="bg-pulse bg-pulse-1"></div>
@@ -802,175 +1186,250 @@
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div class="page-shell">
-  <!-- Navbar -->
-  <nav class="main-navbar">
-    <div class="navbar-container">
-      <ul class="navbar-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="https://portfolio.reyziehomelab.com/">Portfolio</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </div>
-  </nav>
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-badge reveal" id="badge-pill"><span id="badge-rotator"></span></div>
-    <div class="hero-title reveal reveal-delay-1"><span id="typewriter-main"></span></div>
-    <div class="hero-roles reveal reveal-delay-2"><span class="hero-roles-static">I'm a&nbsp;</span><span id="typewriter-roles" style="font-weight: 600;"></span><span class="type-cursor">|</span></div>
-    <div class="hero-desc reveal reveal-delay-2">I'm a developer who loves building things and share what I learn. I enjoy working with modern web technologies, Flutter — buidling mobile apps, and making projects that help people. I'm a Tech-Support Engineer by day and a developer by night. Let's Connect and build something great together!</div>
-    <div class="hero-btns reveal reveal-delay-3">
-      <a class="btn" href="#">Let's Connect <i class="fa fa-arrow-down"></i></a>
-      <a class="btn" href="#projects">My Projects</a>
-      <a class="btn" href="#about">More about me</a>
-    </div>
-    <div class="hero-socials reveal reveal-delay-4">
-      <a href="https://github.com/Reynold29/" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/reynoldpreetham/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="https://wellfound.com/u/reynold-preetham" class="social-wellfound" title="Wellfound" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 6 24 12" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M23.998 8.128c0.063 -1.379 -1.612 -2.376 -2.795 -1.664 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.862 2.995 -0.09 2.951 -1.57zm0 7.748c0.063 -1.38 -1.612 -2.377 -2.795 -1.665 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.863 2.995 -0.09 2.951 -1.57zm-20.5 1.762L0 6.364h3.257l2.066 8.106 2.245 -8.106h3.267l2.244 8.106 2.065 -8.106h3.257l-3.54 11.274H11.39c-0.73 -2.713 -1.46 -5.426 -2.188 -8.14l-2.233 8.14H3.5z"/></svg></a>
-      <a href="https://portfolio.reyziehomelab.com/" title="Website"><i class="fa fa-globe"></i></a>
-      <a href="mailto:reynoldclare02@gmail.com" title="Mail"><i class="fa fa-envelope"></i></a>
-    </div>
-  </section>
-  <!-- Section: Featured Projects -->
-  <section class="projects-section" id="projects">
-    <div class="projects-title reveal">Featured <span class="accent">Projects</span></div>
-    <div class="section-desc reveal reveal-delay-1">A selection of projects that I've worked on</div>
-    <div class="projects-list">
-      <div class="project-card reveal reveal-delay-1">
-        <img class="project-img" src="https://dummyimage.com/400x140/232f47/fff&text=Dashboard" alt="Dashboard Preview">
-        <div class="project-title">Dashboard</div>
-        <div class="project-desc">A modern dashboard app for managing and correcting lyric data.</div>
-        <div class="project-tools">Tools: Node.js, Express, React</div>
-        <div class="project-links">
-          <a class="project-link-btn" href="https://projects.reyziehomelab.com/dashboard" target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+    <!-- Navbar -->
+    <nav class="main-navbar">
+      <div class="navbar-container">
+        <ul class="navbar-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="https://portfolio.reyziehomelab.com/">Portfolio</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-badge reveal" id="badge-pill"><span id="badge-rotator"></span></div>
+      <div class="hero-title reveal reveal-delay-1"><span id="typewriter-main"></span></div>
+      <div class="hero-roles reveal reveal-delay-2"><span class="hero-roles-static">I'm a&nbsp;</span><span
+          id="typewriter-roles" style="font-weight: 600;"></span><span class="type-cursor">|</span></div>
+      <div class="hero-desc reveal reveal-delay-2">I'm a developer who loves building things and share what I learn. I
+        enjoy working with modern web technologies, Flutter — buidling mobile apps, and making projects that help
+        people. I'm a Tech-Support Engineer by day and a developer by night. Let's Connect and build something great
+        together!</div>
+      <div class="hero-btns reveal reveal-delay-3">
+        <a class="btn" href="#">Let's Connect <i class="fa fa-arrow-down"></i></a>
+        <a class="btn" href="#projects">My Projects</a>
+        <a class="btn" href="#about">More about me</a>
+      </div>
+      <div class="hero-socials reveal reveal-delay-4">
+        <a href="https://github.com/Reynold29/" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/reynoldpreetham/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://wellfound.com/u/reynold-preetham" class="social-wellfound" title="Wellfound" target="_blank"
+          rel="noopener"><svg class="social-icon" viewBox="0 6 24 12" fill="currentColor" aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M23.998 8.128c0.063 -1.379 -1.612 -2.376 -2.795 -1.664 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.862 2.995 -0.09 2.951 -1.57zm0 7.748c0.063 -1.38 -1.612 -2.377 -2.795 -1.665 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.863 2.995 -0.09 2.951 -1.57zm-20.5 1.762L0 6.364h3.257l2.066 8.106 2.245 -8.106h3.267l2.244 8.106 2.065 -8.106h3.257l-3.54 11.274H11.39c-0.73 -2.713 -1.46 -5.426 -2.188 -8.14l-2.233 8.14H3.5z" />
+          </svg></a>
+        <a href="https://portfolio.reyziehomelab.com/" title="Website"><i class="fa fa-globe"></i></a>
+        <a href="mailto:reynoldclare02@gmail.com" title="Mail"><i class="fa fa-envelope"></i></a>
+      </div>
+    </section>
+    <!-- Section: Featured Projects -->
+    <section class="projects-section" id="projects">
+      <div class="projects-title reveal">Featured <span class="accent">Projects</span></div>
+      <div class="section-desc reveal reveal-delay-1">A selection of projects that I've worked on</div>
+      <div class="projects-list">
+        <div class="project-card reveal reveal-delay-1">
+          <img class="project-img" src="assets/dashboard.png" alt="Dashboard Preview">
+          <div class="project-title">Dashboard</div>
+          <div class="project-desc">A modern dashboard app for managing and correcting lyric data.</div>
+          <div class="project-tools">Tools: Node.js, Express, React</div>
+          <div class="project-links">
+            <!--<a class="project-link-btn" href="https://projects.reyziehomelab.com/dashboard" target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>-->
+            <a class="project-link-btn" href="https://github.com/Reynold29/reynold29.github.io/tree/main/dashboard"
+              target="_blank" rel="noopener">GitHub <i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-card reveal reveal-delay-2">
+          <img class="project-img" src="assets/hymns.jpg" alt="Hymns Preview">
+          <div class="project-title">Hymns</div>
+          <div class="project-desc">A collection of hymns and spiritual songs for CSI Churches with a beautiful UI.
+          </div>
+          <div class="project-tools">Tools: Flutter, Dart, Kotlin, C/C++</div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://projects.reyziehomelab.com/app-redirection/?app=hymns"
+              target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+            <a class="project-link-btn" href="https://github.com/CSI-Hymns-Book/CSI-Hymns-Android-Native"
+              target="_blank" rel="noopener">GitHub <i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-card reveal reveal-delay-3">
+          <img class="project-img" src="assets/linkfree.png" alt="LinkFree Preview">
+          <div class="project-title">LinkFree</div>
+          <div class="project-desc">An open source alternative to LinkTree for sharing links.</div>
+          <div class="project-tools">Tools: HTML, CSS, JS</div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://projects.reyziehomelab.com/linkfree/" target="_blank"
+              rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+            <a class="project-link-btn" href="https://github.com/Reynold29/reynold29.github.io/tree/main/linkfree"
+              target="_blank" rel="noopener">GitHub <i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-card reveal reveal-delay-4">
+          <img class="project-img" src="assets/worship_companion.jpg" alt="Worship Companion Preview">
+          <div class="project-title">Worship Companion</div>
+          <div class="project-desc">A companion app for worship sessions — lyrics, chords, and multi-lingual support.
+          </div>
+          <div class="project-tools">Tools: Flutter, Dart</div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://projects.reyziehomelab.com/app-redirection/?app=worshipcompanion"
+              target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+            <a class="project-link-btn" href="https://github.com/Reynold29/Praise-And-Worship" target="_blank"
+              rel="noopener">GitHub <i class="fab fa-github"></i></a>
+          </div>
         </div>
       </div>
-      <div class="project-card reveal reveal-delay-2">
-        <img class="project-img" src="https://dummyimage.com/400x140/232f47/fff&text=Hymns" alt="Hymns Preview">
-        <div class="project-title">Hymns</div>
-        <div class="project-desc">A collection of hymns and spiritual songs for CSI Churches with a beautiful UI.</div>
-        <div class="project-tools">Tools: Flutter, Dart, Kotlin, C/C++</div>
-        <div class="project-links">
-          <a class="project-link-btn" href="https://projects.reyziehomelab.com/hymns" target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+    </section>
+    <!-- Resume Section -->
+    <section class="projects-section" id="resume">
+      <div class="projects-title reveal">My <span class="accent">Resume</span></div>
+      <div class="section-desc reveal reveal-delay-1">View or download my latest resume</div>
+      <div class="reveal reveal-delay-2"
+        style="text-align:center;margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a class="btn" href="assets/Resume.pdf" target="_blank" rel="noopener">View Resume <i
+            class="fa fa-file-pdf"></i></a>
+        <a class="btn" href="assets/Resume.pdf" download>Download PDF <i class="fa fa-download"></i></a>
+      </div>
+    </section>
+    <!-- About Me Section -->
+    <section class="about-section" id="about">
+      <div class="about-header reveal">
+        <div class="about-title">About <span class="about-title-accent">Me</span></div>
+        <div class="about-subtitle">A story of growth and discovery</div>
+      </div>
+      <div class="about-content">
+        <div class="about-photo reveal reveal-delay-1">
+          <div class="polaroid">
+            <img src="assets/Me.jpg" alt="Reynold's Photo" class="polaroid-img">
+            <div class="polaroid-signature">Reynold</div>
+          </div>
+        </div>
+        <div class="about-bio reveal reveal-delay-2">
+          <div class="about-name">Reynold Preetham</div>
+          <div class="about-role">Full-stack and Flutter Developer</div>
+          <div class="about-desc">
+            Hello! You can call me <b>Reynold</b>. <br> I’m a passionate full-stack and Flutter developer, building both
+            mobile and web apps that make a difference. <br>I love crafting beautiful, functional websites and
+            applications, and I’m always exploring new ways to bring ideas to life with code. <br><br>By day, I work as
+            a Tech Support Engineer, helping people solve problems and making technology more accessible. Outside of
+            work, I’m a musician—I play both keys and guitar—and I enjoy expressing creativity through music.
+            <br><br>I’m also a tech enthusiast who loves modding and customizing Android devices, especially
+            experimenting with custom ROMs. When I’m not coding or tinkering with tech, you’ll probably find me gaming
+            or learning something new!
+          </div>
         </div>
       </div>
-      <div class="project-card reveal reveal-delay-3">
-        <img class="project-img" src="https://dummyimage.com/400x140/232f47/fff&text=LinkFree" alt="LinkFree Preview">
-        <div class="project-title">LinkFree</div>
-        <div class="project-desc">An open source alternative to LinkTree for sharing links.</div>
-        <div class="project-tools">Tools: HTML, CSS, JS</div>
-        <div class="project-links">
-          <a class="project-link-btn" href="https://projects.reyziehomelab.com/linkfree" target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
+    </section>
+    <!-- My Stack Section -->
+    <section class="stack-section" id="stack">
+      <div class="stack-header reveal">
+        <div class="stack-title">My <span class="stack-title-accent">Stack</span></div>
+        <p class="stack-subtitle">A curated selection of technologies I use to build high-performance products.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-category reveal reveal-delay-1">
+          <div class="stack-category-label">Frontend</div>
+          <div class="stack-items">
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/react" alt=""><span>React</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/javascript" alt=""><span>JavaScript</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/typescript" alt=""><span>TypeScript</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/html5" alt=""><span>HTML5</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/css" alt=""><span>CSS3</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/tailwindcss" alt=""><span>Tailwind</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-category reveal reveal-delay-2 stack-category--mobile">
+          <div class="stack-category-label">Mobile</div>
+          <div class="stack-items">
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/flutter" alt=""><span>Flutter</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/kotlin" alt=""><span>Kotlin</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/jetpackcompose" alt=""><span>Compose</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/swift" alt=""><span>SwiftUI</span></div>
+          </div>
+        </div>
+        <div class="stack-category reveal reveal-delay-2">
+          <div class="stack-category-label">Backend</div>
+          <div class="stack-items">
+            <div class="stack-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968282.png"
+                alt=""><span>Java</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/postgresql" alt=""><span>PostgreSQL</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/railway/white" alt=""><span>Railway</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/supabase" alt=""><span>Supabase</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/nodedotjs" alt=""><span>Node.js</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/mongodb" alt=""><span>MongoDB</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/mysql" alt=""><span>MySQL</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/firebase" alt=""><span>Firebase</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/react" alt=""><span>React</span></div>
+          </div>
+        </div>
+        <div class="stack-category reveal reveal-delay-3">
+          <div class="stack-category-label">Tools</div>
+          <div class="stack-items">
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/git" alt=""><span>Git</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/docker" alt=""><span>Docker</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/python/3776AB" alt=""><span>Python</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/linux/white" alt=""><span>Linux</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/github/white" alt=""><span>GitHub</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/grafana/F46800" alt=""><span>Grafana</span>
+            </div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/uptimekuma/5CDD8B" alt=""><span>Uptime
+                Kuma</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/cursor/white" alt=""><span>Cursor</span></div>
+            <div class="stack-item"><img src="https://cdn.simpleicons.org/nordvpn/4687FF" alt=""><span>NordVPN</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="project-card reveal reveal-delay-4">
-        <img class="project-img" src="https://dummyimage.com/400x140/232f47/fff&text=Worship+Companion" alt="Worship Companion Preview">
-        <div class="project-title">Worship Companion</div>
-        <div class="project-desc">A companion app for worship sessions — lyrics, chords, and multi-lingual support.</div>
-        <div class="project-tools">Tools: Flutter, Dart</div>
-        <div class="project-links">
-          <a class="project-link-btn" href="https://projects.reyziehomelab.com/worshipcompanion" target="_blank" rel="noopener">View Project <i class="fa fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Resume Section -->
-  <section class="projects-section" id="resume">
-    <div class="projects-title reveal">My <span class="accent">Resume</span></div>
-    <div class="section-desc reveal reveal-delay-1">View or download my latest resume</div>
-    <div class="reveal reveal-delay-2" style="text-align:center;margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a class="btn" href="assets/Resume.pdf" target="_blank" rel="noopener">View Resume <i class="fa fa-file-pdf"></i></a>
-      <a class="btn" href="assets/Resume.pdf" download>Download PDF <i class="fa fa-download"></i></a>
-    </div>
-  </section>
-  <!-- About Me Section -->
-  <section class="about-section" id="about">
-    <div class="about-header reveal">
-      <div class="about-title">About <span class="about-title-accent">Me</span></div>
-      <div class="about-subtitle">A story of growth and discovery</div>
-    </div>
-    <div class="about-content">
-      <div class="about-photo reveal reveal-delay-1">
-        <div class="polaroid">
-          <img src="assets/Me.jpg" alt="Reynold's Photo" class="polaroid-img">
-          <div class="polaroid-signature">Reynold</div>
-        </div>
-      </div>
-      <div class="about-bio reveal reveal-delay-2">
-        <div class="about-name">Reynold Preetham</div>
-        <div class="about-role">Full-stack and Flutter Developer</div>
-        <div class="about-desc">
-            Hello! You can call me <b>Reynold</b>. <br> I’m a passionate full-stack and Flutter developer, building both mobile and web apps that make a difference. <br>I love crafting beautiful, functional websites and applications, and I’m always exploring new ways to bring ideas to life with code. <br><br>By day, I work as a Tech Support Engineer, helping people solve problems and making technology more accessible. Outside of work, I’m a musician—I play both keys and guitar—and I enjoy expressing creativity through music. <br><br>I’m also a tech enthusiast who loves modding and customizing Android devices, especially experimenting with custom ROMs. When I’m not coding or tinkering with tech, you’ll probably find me gaming or learning something new! <br><br> Here are some of my favorite technologies:
-        </div>
-        <div class="about-stack">
-          <span class="about-stack-svg" title="Flutter">
-            <img src="https://cdn.simpleicons.org/flutter/fff" alt="Flutter" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="Kotlin">
-            <img src="https://cdn.simpleicons.org/kotlin/fff" alt="Kotlin" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="Jetpack Compose">
-            <img src="https://cdn.simpleicons.org/jetpackcompose/fff" alt="Jetpack Compose" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="SwiftUI">
-            <img src="https://cdn.simpleicons.org/swift/fff" alt="SwiftUI" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="Node.js">
-            <img src="https://cdn.simpleicons.org/nodedotjs/fff" alt="Node.js" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="React">
-            <img src="https://cdn.simpleicons.org/react/fff" alt="React" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="JavaScript">
-            <img src="https://cdn.simpleicons.org/javascript/fff" alt="JavaScript" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="HTML5">
-            <img src="https://cdn.simpleicons.org/html5/fff" alt="HTML5" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-          <span class="about-stack-svg" title="Git">
-            <img src="https://cdn.simpleicons.org/git/fff" alt="Git" style="height:2.1rem;vertical-align:middle;" />
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-brand">
-        <div class="footer-title">Reynold Clare</div>
-        <div class="footer-desc">Let's make the world a better place together!</div>
-        <div class="footer-socials">
+    </section>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-title">Reynold Clare</div>
+          <div class="footer-desc">Let's make the world a better place together!</div>
+          <div class="footer-socials">
             <a href="https://github.com/Reynold29/" title="GitHub"><i class="fab fa-github"></i></a>
             <a href="https://www.linkedin.com/in/reynoldpreetham/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://wellfound.com/u/reynold-preetham" class="social-wellfound" title="Wellfound" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 6 24 12" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M23.998 8.128c0.063 -1.379 -1.612 -2.376 -2.795 -1.664 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.862 2.995 -0.09 2.951 -1.57zm0 7.748c0.063 -1.38 -1.612 -2.377 -2.795 -1.665 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.863 2.995 -0.09 2.951 -1.57zm-20.5 1.762L0 6.364h3.257l2.066 8.106 2.245 -8.106h3.267l2.244 8.106 2.065 -8.106h3.257l-3.54 11.274H11.39c-0.73 -2.713 -1.46 -5.426 -2.188 -8.14l-2.233 8.14H3.5z"/></svg></a>
+            <a href="https://wellfound.com/u/reynold-preetham" class="social-wellfound" title="Wellfound"
+              target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 6 24 12" fill="currentColor"
+                aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M23.998 8.128c0.063 -1.379 -1.612 -2.376 -2.795 -1.664 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.862 2.995 -0.09 2.951 -1.57zm0 7.748c0.063 -1.38 -1.612 -2.377 -2.795 -1.665 -1.23 0.598 -1.322 2.52 -0.156 3.234 1.2 0.863 2.995 -0.09 2.951 -1.57zm-20.5 1.762L0 6.364h3.257l2.066 8.106 2.245 -8.106h3.267l2.244 8.106 2.065 -8.106h3.257l-3.54 11.274H11.39c-0.73 -2.713 -1.46 -5.426 -2.188 -8.14l-2.233 8.14H3.5z" />
+              </svg></a>
             <a href="https://portfolio.reyziehomelab.com/" title="Website"><i class="fa fa-globe"></i></a>
             <a href="mailto:reynoldclare02@gmail.com" title="Mail"><i class="fa fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-links-col">
+            <div class="footer-links-title">General</div>
+            <a href="#">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+          </div>
+          <div class="footer-links-col">
+            <div class="footer-links-title">Resources</div>
+          </div>
+          <div class="footer-links-col">
+            <div class="footer-links-title">The Website</div>
+            <!-- <a href="#">Attribution</a> -->
+            <!-- <a href="#">Statistics</a> -->
+          </div>
         </div>
       </div>
-      <div class="footer-links">
-        <div class="footer-links-col">
-          <div class="footer-links-title">General</div>
-          <a href="#">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-        </div>
-        <div class="footer-links-col">
-          <div class="footer-links-title">Resources</div>
-        </div>
-        <div class="footer-links-col">
-          <div class="footer-links-title">The Website</div>
-          <!-- <a href="#">Attribution</a> -->
-          <!-- <a href="#">Statistics</a> -->
-        </div>
+      <div class="footer-copyright">
+        Copyright ©2026 Reynold Clare. All rights reserved.
       </div>
-    </div>
-    <div class="footer-copyright">
-      Copyright ©2025 Reynold Clare. All rights reserved.
-    </div>
-  </footer>
+    </footer>
   </div>
   <script>
     // Scroll reveal
@@ -1345,7 +1804,7 @@
 
     // On click, update active class and hash
     navbarLinks.forEach(link => {
-      link.addEventListener('click', function(e) {
+      link.addEventListener('click', function (e) {
         // For # links, prevent default scroll if section doesn't exist
         const href = link.getAttribute('href');
         if (href.startsWith('#')) {
@@ -1383,4 +1842,5 @@
     window.addEventListener('scroll', setActiveNavOnScroll);
   </script>
 </body>
-</html> 
+
+</html>
