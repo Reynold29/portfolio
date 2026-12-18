@@ -1,0 +1,5 @@
+<!-- Nod logo (dark theme), from nod.n8n.io, cropped to fill the icon slot -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 5.5 27 27" fill="none">
+  <circle cx="20" cy="20" r="10" stroke="#fafafa" stroke-width="4"/>
+  <circle cx="29" cy="10" r="4" fill="#ff91ac"/>
+</svg>
